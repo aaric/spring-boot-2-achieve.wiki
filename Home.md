@@ -13,7 +13,7 @@
     - 数据校验
     - 安全框架
         - Spring Security
-        - ~WT
+        - JWT
     - 缓存
     - 常用服务
         - FTP
