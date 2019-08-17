@@ -15,7 +15,7 @@
         - [Spring Security](https://github.com/aaric/spring-boot-2-achieve/wiki/Framework#spring-security "Spring Security")
         - [JWT](https://github.com/aaric/spring-boot-2-achieve/wiki/Framework#jwt "JWT")
     - [缓存](https://github.com/aaric/spring-boot-2-achieve/wiki/Framework#%E7%BC%93%E5%AD%98 "缓存")
-    - [常用服务](https://github.com/aaric/spring-boot-2-achieve/wiki/Framework#%E5%B8%B8%E7%94%A8%E6%9C%8D%E5%8A%A1 "常用服务")
+    - [基础服务](https://github.com/aaric/spring-boot-2-achieve/wiki/Framework#%E5%B8%B8%E7%94%A8%E6%9C%8D%E5%8A%A1 "常用服务")
         - [FTP](https://github.com/aaric/spring-boot-2-achieve/wiki/Framework#ftp "FTP")
         - [Email](https://github.com/aaric/spring-boot-2-achieve/wiki/Framework#email "Email")
         - [SMS](https://github.com/aaric/spring-boot-2-achieve/wiki/Framework#sms "发送短信")
