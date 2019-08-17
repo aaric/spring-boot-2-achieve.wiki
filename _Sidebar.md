@@ -2,9 +2,9 @@
 - [回到主页](https://github.com/aaric/spring-boot-2-achieve/wiki "Wiki Home")
 
 ## Gradle
-- CheckStyle
-- FindBugs
-- Cobertura OR Jacoco
+- [CheckStyle](https://github.com/aaric/spring-boot-2-achieve/wiki/Gradle#checkstyle "CheckStyle")
+- [FindBugs](https://github.com/aaric/spring-boot-2-achieve/wiki/Gradle#findbugs "FindBugs")
+- [Cobertura OR Jacoco](https://github.com/aaric/spring-boot-2-achieve/wiki/Gradle#cobertura-or-jacoco "Cobertura OR Jacoco")
 
 ## 开发流程
 - 国际化
