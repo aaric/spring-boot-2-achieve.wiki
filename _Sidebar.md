@@ -22,7 +22,7 @@
         - [APP推送](https://github.com/aaric/spring-boot-2-achieve/wiki/Framework#app%E6%8E%A8%E9%80%81 "极光推送")
         - [位置服务](https://github.com/aaric/spring-boot-2-achieve/wiki/Framework#%E4%BD%8D%E7%BD%AE%E6%9C%8D%E5%8A%A1 "高德地图")
 
-3. 编程开发与持续集成工具
+3. [编程开发与持续集成工具](https://github.com/aaric/spring-boot-2-achieve/wiki/Development "编程开发与持续集成工具")
     - [Git](https://github.com/aaric/spring-boot-2-achieve/wiki/Development#git-%E7%89%88%E6%9C%AC%E6%8E%A7%E5%88%B6%E5%B7%A5%E5%85%B7 "版本控制工具")
     - [Gradle](https://github.com/aaric/spring-boot-2-achieve/wiki/Development#gradle-%E8%87%AA%E5%8A%A8%E5%8C%96%E6%9E%84%E5%BB%BA%E5%B7%A5%E5%85%B7 "自动化构建工具")
     - [Jira](https://github.com/aaric/spring-boot-2-achieve/wiki/Development#jira-%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7 "项目管理工具")
