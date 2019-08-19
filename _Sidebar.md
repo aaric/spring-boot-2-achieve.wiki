@@ -28,7 +28,7 @@
     - [Jira](https://github.com/aaric/spring-boot-2-achieve/wiki/Development#jira-%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7 "项目管理工具")
     - [Nexus](https://github.com/aaric/spring-boot-2-achieve/wiki/Development#nexus-maven%E4%BB%93%E5%BA%93 "Maven仓库")
     - [Jenkins](https://github.com/aaric/spring-boot-2-achieve/wiki/Development#jenkins-%E5%BC%80%E6%BA%90cicd%E5%B7%A5%E5%85%B7 "开源CI&CD工具")
-    - [SonarQube](https://github.com/aaric/spring-boot-2-achieve/wiki/Development#sonarqube-%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7 "代码质量管理工具")
+    - [SonarQube](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-SonarQube "代码质量管理工具")
     - [Docker](https://github.com/aaric/spring-boot-2-achieve/wiki/Development#docker-%E5%BA%94%E7%94%A8%E5%AE%B9%E5%99%A8%E5%BC%95%E6%93%8E "应用容器引擎")
     - [Harbor](https://github.com/aaric/spring-boot-2-achieve/wiki/Development#harbor-docker-registry-server "Docker Registry Server")
 
