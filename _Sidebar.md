@@ -30,7 +30,7 @@
     - [Jenkins](https://github.com/aaric/spring-boot-2-achieve/wiki/Development#jenkins-%E5%BC%80%E6%BA%90cicd%E5%B7%A5%E5%85%B7 "开源CI&CD工具")
     - [SonarQube](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-SonarQube "代码质量管理工具")
     - [Docker](https://github.com/aaric/spring-boot-2-achieve/wiki/Development#docker-%E5%BA%94%E7%94%A8%E5%AE%B9%E5%99%A8%E5%BC%95%E6%93%8E "应用容器引擎")
-    - [Harbor](https://github.com/aaric/spring-boot-2-achieve/wiki/Development#harbor-docker-registry-server "Docker Registry Server")
+    - [Harbor](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Harbor "Docker Registry Server")
 
 
 ## 考虑应用与服务器安全
