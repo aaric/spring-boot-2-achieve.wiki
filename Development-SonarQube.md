@@ -1,0 +1,54 @@
+> SonarQube（曾用名Sonar）是一个开源的代码质量管理系统。
+
+1. Docker使用MySQL7数据库
+```bash
+sh> sudo docker pull mysql:5.7
+sh> sudo docker run --name mysql7 -p 3306:3306 -e MYSQL_ROOT_PASSWORD=yourpassword -d mysql:5.7
+sh> sudo docker exec -it mysql7 /bin/bash
+```
+
+2. 创建数据库
+```sql
+sql> create database sonar default charset utf8 collate utf8_general_ci;
+sql> grant all privileges on sonar.* to 'sonar'@'%' identified by 'sonar' with grant option;
+sql> flush privileges;
+```
+
+3. 解除系统限制
+```bash
+sh> su -
+# [1]: max file descriptors [4096] for elasticsearch process is too low, increase to at least [65535]
+sh> vim /etc/security/limits.conf
+///vim
+* soft nofile 65536
+* hard nofile 131072
+* soft nproc 2048
+* hard nproc 4096
+///
+# [2]: max virtual memory areas vm.max_map_count [65530] is too low, increase to at least [262144]
+sh> vim /etc/sysctl.conf
+///vim
+vm.max_map_count = 262144
+///
+sh> sysctl -p
+```
+
+4. 安装与配置
+```bash
+sh> sudo unzip sonarqube-7.8.zip -d /opt/
+sh> sudo chown -R admin:admin /opt/sonarqube-7.8/
+sh> vim /opt/sonarqube-7.8/conf/sonar.properties
+///vim
+sonar.jdbc.username=sonar
+sonar.jdbc.password=sonar
+
+sonar.jdbc.url=jdbc:mysql://localhost:3306/sonar?useUnicode=true&characterEncoding=utf8&rewriteBatchedStatements=true&useConfigs=maxPerformance&useSSL=false
+///
+sh> /opt/sonarqube-7.8/bin/linux-x86-64/sonar.sh start
+sh> tail -f /opt/sonarqube-7.8/logs/sonar.log
+```
+
+5. Notes
+    - SonarQube7.8不推荐配置MySQL；
+    - SonarQube7.9开始将强制要求使用JDK11；
+    - SonarQube规划使用PostgreSQL9.6+。
