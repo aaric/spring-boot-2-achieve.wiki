@@ -35,8 +35,8 @@ sh> sysctl -p
 
 4. 安装与配置
 ```bash
-sh> sudo unzip sonarqube-7.8.zip -d /opt/
-sh> sudo chown -R admin:admin /opt/sonarqube-7.8/
+sh> sudo unzip sonarqube-7.8.zip -d /opt
+sh> sudo chown -R admin:admin /opt/sonarqube-7.8
 sh> vim /opt/sonarqube-7.8/conf/sonar.properties
 ///vim
 sonar.jdbc.username=sonar
