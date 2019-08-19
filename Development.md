@@ -23,7 +23,7 @@ sql> grant all privileges on testdb.* to 'testdb'@'%';
 sql> flush privileges;
 ```
 
-2. 解除限制
+2. 解除系统限制
 ```bash
 sh> su -
 # [1]: max file descriptors [4096] for elasticsearch process is too low, increase to at least [65535]
