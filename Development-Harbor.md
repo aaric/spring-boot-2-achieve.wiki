@@ -17,4 +17,12 @@ sh> docker-compose --version
 sh> sudo tar -zxvf harbor-offline-installer-v1.8.2.tgz -C /opt
 sh> sudo mv /opt/harbor /opt/harbor-1.8.2
 sh> sudo chown -R admin:admin /opt/harbor-1.8.2
+sh> vim /opt/harbor-1.8.2/harbor.yml
+///vim
+http:
+  port: 5000
+hostname: linux7-2
+harbor_admin_password: admin
+data_volume: /opt/harbor-1.8.2/data
+///
 ```
