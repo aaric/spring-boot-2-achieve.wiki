@@ -27,10 +27,31 @@ data_volume: /data/harbor
 ///
 sh> cd /opt/harbor-1.8.2
 sh> sudo ./install.sh
-sh> sudo ./prepare #更新YML配置文件，需要重启
 ```
 
-附录：安装日志
+3. 更新配置文件操作
+```bash
+sh> cd /opt/harbor-1.8.2
+sh> sudo ./prepare #更新YML配置文件，需要重启
+sh> docker-compose down -v
+sh> docker-compose up -d
+```
+
+4. Registry配置
+```bash
+sh> sudo vim /etc/docker/daemon.json
+///vim
+{
+  "registry-mirrors": ["http://hub-mirror.c.163.com"],
+  "insecure-registries": ["linux7-2:5000"]
+}
+sh> sudo systemctl daemon-reload
+sh> sudo systemctl restart docker
+///
+```
+
+---
+附录一：安装日志
 ```bash
 [admin@linux7-2 harbor-1.8.2]$ sudo ./install.sh
 
