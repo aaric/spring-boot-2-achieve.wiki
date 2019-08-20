@@ -14,15 +14,18 @@ sh> docker-compose --version
 
 2. 安装与配置
 ```bash
-sh> sudo tar -zxvf harbor-offline-installer-v1.8.2.tgz -C /opt
+sh> sudo tar -xvf harbor-offline-installer-v1.8.2.tgz -C /opt
 sh> sudo mv /opt/harbor /opt/harbor-1.8.2
-sh> sudo chown -R admin:admin /opt/harbor-1.8.2
-sh> vim /opt/harbor-1.8.2/harbor.yml
+sh> sudo mkdir -p /data/harbor
+sh> sudo vim /opt/harbor-1.8.2/harbor.yml
 ///vim
+hostname: linux7-2
 http:
   port: 5000
-hostname: linux7-2
 harbor_admin_password: admin
-data_volume: /opt/harbor-1.8.2/data
+data_volume: /data/harbor
 ///
+sh> cd /opt/harbor-1.8.2
+sh> sudo ./install.sh
+sh> sudo ./prepare #更新YML配置文件，需要重启
 ```
