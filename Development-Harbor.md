@@ -29,7 +29,7 @@ sh> cd /opt/harbor-1.8.2
 sh> sudo ./install.sh
 ```
 
-3. 更新配置文件操作
+3. 更新配置信息
 ```bash
 sh> cd /opt/harbor-1.8.2
 sh> sudo ./prepare #更新YML配置文件，需要重启
