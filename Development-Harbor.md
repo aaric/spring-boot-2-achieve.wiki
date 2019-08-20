@@ -37,7 +37,7 @@ sh> docker-compose down -v #必须在/opt/harbor-1.8.2目录下面执行down/up�
 sh> docker-compose up -d
 ```
 
-4. Registry配置
+4. 指定Registry仓库配置
 ```bash
 sh> sudo vim /etc/docker/daemon.json
 ///vim
