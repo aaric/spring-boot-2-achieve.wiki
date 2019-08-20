@@ -33,7 +33,7 @@ sh> sudo ./install.sh
 ```bash
 sh> cd /opt/harbor-1.8.2
 sh> sudo ./prepare #更新YML配置文件，需要重启
-sh> docker-compose down -v
+sh> docker-compose down -v #必须在/opt/harbor-1.8.2目录下面执行down/up命令
 sh> docker-compose up -d
 ```
 
