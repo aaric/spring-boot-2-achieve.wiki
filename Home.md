@@ -25,7 +25,7 @@ incarcloud:
       description: 本文档包含该项目全部业务接口，注意保密。
       service-url: http://localhost:9090/doc.html
       version: 0.2.1-SNAPSHOT
-  auth: # JWT配置
+  auth: # JWT配置，推荐APP项目使用该模式鉴权
     jwt:
       secret-key: secret
       token-header-cid: x-access-cid
