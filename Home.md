@@ -4,6 +4,44 @@
 > 一个好的框架如同规章制度一样，在为开发者提供快速集成和安全考量方面的支持情况下，还应该约束开发者的行为，改变开发者的习惯，支持开发流程有一个更好的良性循环。
 
 
+## YML
+```yml
+# ===================================================================
+# Incacloud SPRING BOOT PROPERTIES
+#
+# This sample file is provided as a guideline. Do NOT copy it in its
+# entirety to your own application.               ^^^
+# ===================================================================
+
+# Incarcloud settings
+incarcloud:
+  document: # API文档配置
+    author: # 著作者信息
+      name: 英卡科技
+      website-url: www.incarcloud.com
+      email: incar@incarcloud.com
+    api: # 项目信息
+      title: 英卡项目在线API文档
+      description: 本文档包含该项目全部业务接口，注意保密。
+      service-url: http://localhost:9090/doc.html
+      version: 0.2.1-SNAPSHOT
+  auth: # JWT配置
+    jwt:
+      secret-key: secret
+      token-header-cid: x-access-cid
+      token-header-name: x-access-token
+      token-lease-seconds: 7*24*60*60 # one week
+  file: # FTP OR FastDFS
+    ftp: # FTP配置
+      port: 127.0.0.1
+      hostname: 21
+      username: anonymous
+      password: anonymous
+      connectTimeout: 60000
+      dataTimeout: 60000
+```
+
+
 ## 起步
 1. [Gradle](https://github.com/aaric/spring-boot-2-achieve/wiki/Gradle "Gradle")
     - [CheckStyle](https://github.com/aaric/spring-boot-2-achieve/wiki/Gradle#checkstyle "CheckStyle")
