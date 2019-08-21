@@ -46,11 +46,35 @@ sonar.jdbc.password=sonar
 
 sonar.jdbc.url=jdbc:mysql://localhost:3306/sonar?useUnicode=true&characterEncoding=utf8&rewriteBatchedStatements=true&useConfigs=maxPerformance&useSSL=false
 ///
-sh> /opt/sonarqube-7.8/bin/linux-x86-64/sonar.sh start
+sh> /opt/sonarqube-7.8/bin/linux-x86-64/sonar.sh start #访问端口：9000
 sh> tail -f /opt/sonarqube-7.8/logs/sonar.log
 ```
 
-5. Notes
+5. 开机启动设置
+```bash
+sh> sudo vim /usr/lib/systemd/system/sonar.service
+///vim
+[Unit]
+Description=SonarQube Service
+After=syslog.target network.target
+
+[Service]
+Type=forking
+User=admin
+Group=admin
+ExecStart=/opt/sonarqube-7.8/bin/linux-x86-64/sonar.sh start start
+ExecStop=/opt/sonarqube-7.8/bin/linux-x86-64/sonar.sh stop
+Restart=always
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+///
+sh> sudo systemctl daemon-reload
+sh> sudo systemctl start sonar
+```
+
+6. Notes
     - SonarQube7.8不推荐配置MySQL；
     - SonarQube7.9开始将强制要求使用JDK11；
     - SonarQube规划使用PostgreSQL9.6+。
