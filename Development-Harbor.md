@@ -1,3 +1,5 @@
+![SonarQube](https://github.com/aaric/spring-boot-2-achieve/raw/master/docs/images/pipeline-harbor.png)
+
 > Harbor是一个用于存储和分发Docker镜像的企业级Registry服务器。
 
 1. Install Docker Compose
