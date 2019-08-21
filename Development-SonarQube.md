@@ -1,4 +1,4 @@
-![SonarQube](https://github.com/aaric/spring-boot-2-achieve/raw/master/docs/images/pipeline-harbor.png)
+![SonarQube](https://github.com/aaric/spring-boot-2-achieve/raw/master/docs/images/pipeline-sonarqube.png)
 
 > SonarQube（曾用名Sonar）是一个开源的代码质量管理系统。
 
