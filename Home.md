@@ -7,7 +7,7 @@
 ## YML
 ```yml
 # ===================================================================
-# Incacloud SPRING BOOT PROPERTIES
+# INCARCLOUD SPRING BOOT PROPERTIES
 #
 # This sample file is provided as a guideline. Do NOT copy it in its
 # entirety to your own application.               ^^^
