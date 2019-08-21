@@ -1,7 +1,7 @@
 ![Pipeline Overview](https://github.com/aaric/spring-boot-2-achieve/raw/dev-aaric/docs/images/pipeline-overview.png "Overview")
 
 ## 概述
-> 一个好的框架如同法律一样，在为开发者提供快速集成和安全考量方面的支持情况下，还应该约束开发者的行为，改变开发者的习惯，支持开发流程有一个更好的良性循环。
+> 一个好的框架如同规章制度一样，在为开发者提供快速集成和安全考量方面的支持情况下，还应该约束开发者的行为，改变开发者的习惯，支持开发流程有一个更好的良性循环。
 
 
 ## 起步
