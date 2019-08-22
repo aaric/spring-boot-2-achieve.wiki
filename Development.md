@@ -1,4 +1,4 @@
-![Pipeline Overview](https://github.com/aaric/spring-boot-2-achieve/raw/dev-aaric/docs/images/pipeline-overview.png "Overview")
+![Pipeline Overview](https://github.com/aaric/spring-boot-2-achieve/raw/master/docs/images/pipeline-overview.png "Overview")
 
 ## 编程开发
 
