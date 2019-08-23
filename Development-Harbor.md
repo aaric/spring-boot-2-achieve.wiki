@@ -54,9 +54,10 @@ sh> sudo systemctl restart docker
 
 5. 解决`docker login linux7-2:5000`登录问题
 ```bash
-############################################
-# Error response from daemon: Get https... #
-############################################
+##################################################
+# Tips: Error response from daemon: Get https... #
+# Pwd File: /root/.docker/config.json            #
+##################################################
 sh> sudo vim /usr/lib/systemd/system/docker.service
 ///vim
 ExecStart=/usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock --insecure-registry=linux7-2:5000
