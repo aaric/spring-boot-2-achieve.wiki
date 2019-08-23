@@ -52,7 +52,9 @@ sh> sudo systemctl restart docker
 ///
 ```
 
-5. 解决`docker login linux7-2:5000`登录问题
+
+---
+附录一：解决`docker login linux7-2:5000`登录问题
 ```bash
 ##################################################
 # Tips: Error response from daemon: Get https... #
@@ -67,8 +69,7 @@ sh> sudo systemctl restart docker
 ```
 
 
----
-附录一：安装日志
+附录二：安装日志
 ```bash
 [admin@linux7-2 harbor-1.8.2]$ sudo ./install.sh
 
