@@ -1,7 +1,7 @@
 ![Pipeline Overview](https://github.com/aaric/spring-boot-2-achieve/raw/master/docs/images/pipeline-overview.png "Overview")
 
 ## 概述
-> 一个好的框架如同规章制度一样，在为开发者提供快速集成和安全考量方面的支持情况下，还应该约束开发者的行为，改变开发者的习惯，支持开发流程有一个更好的良性循环。
+> 一个好的框架如同法律一样，在为开发者提供快速集成和安全考量方面的支持情况下，还应该约束开发者的行为，改变开发者的习惯，支持开发流程有一个更好的良性循环。
 
 
 ## YML
@@ -25,7 +25,7 @@ incarcloud:
       description: 本文档包含该项目全部业务接口，注意保密。
       service-url: http://localhost:9090/doc.html
       version: 0.2.1-SNAPSHOT
-  auth: # JWT配置，推荐APP项目使用该模式鉴权
+  auth: # JWT配置，推荐APP项目使用该鉴权模式
     jwt:
       secret-key: secret
       token-header-cid: x-access-cid
