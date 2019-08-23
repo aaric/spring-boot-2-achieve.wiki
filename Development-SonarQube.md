@@ -78,4 +78,4 @@ sh> sudo systemctl start sonar
     - SonarQube7.8不推荐配置MySQL；
     - SonarQube7.9开始将强制要求使用JDK11；
     - SonarQube规划使用PostgreSQL9.6+
-    - 支持中文插件[sonar-l10n-zh-plugin-1.28](https://github.com/SonarQubeCommunity/sonar-l10n-zh/releases/download/sonar-l10n-zh-plugin-1.28/sonar-l10n-zh-plugin-1.28.jar)。
+    - 支持中文插件：[sonar-l10n-zh-plugin-1.28](https://github.com/SonarQubeCommunity/sonar-l10n-zh/releases/download/sonar-l10n-zh-plugin-1.28/sonar-l10n-zh-plugin-1.28.jar)。
