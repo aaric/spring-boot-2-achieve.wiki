@@ -1,7 +1,7 @@
 ![Pipeline Overview](https://github.com/aaric/spring-boot-2-achieve/raw/master/docs/images/pipeline-overview.png "Overview")
 
 ## 概述
-> 一个好的框架如同法律一样，在为开发者提供快速集成和安全考量方面的支持情况下，还应该约束开发者的行为，改变开发者的习惯，支持开发流程有一个更好的良性循环。
+> 一个好的框架如同法律一样，为开发者提供快速集成和安全考量方面的支持情况下，还应该约束开发者的编码行为，培养开发者的良好习惯，支持开发流程有一个更好的良性循环。
 
 
 ## YML
@@ -44,6 +44,15 @@ incarcloud:
     port: 25
     username: account@incarcloud.com
     password: secret
+  sms: # Aliyun OR Huawei, Others...
+    aliyun: # Aliyun 配置
+      endpoint: cn-hangzhou
+      regionId: cn-hangzhou
+      connectTimeout: 10000
+      readTimeout: 10000
+      signName: 英卡科技
+      accessKeyId: yourid
+      accessKeySecret: yoursecret
 ```
 
 
