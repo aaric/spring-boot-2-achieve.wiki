@@ -1,6 +1,6 @@
 ![SonarQube](https://github.com/aaric/spring-boot-2-achieve/raw/master/docs/images/pipeline-sonarqube.png)
 
-> SonarQube（曾用名Sonar）是一个开源的代码质量管理系统。
+> SonarQube（曾用名Sonar）是一个开源的代码质量管理系统。在DevOps理念中，CI/CD毫无疑问是最重要的一环，而代码质量检查则是CI中必不可少的一步。
 
 1. Docker使用MySQL7数据库
 ```bash
