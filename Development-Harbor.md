@@ -74,10 +74,10 @@ ENV PATH $PATH:$JAVA_HOME/bin
 - 执行Push操作
 ```bash
 sh> sudo docker build -t dev/centos7-jdk8:latest -t dev/centos7-jdk8:1.0 .
-sh> sudo docker tag dev/centos7-jdk8 linux7-3:5000/dev/centos7-jdk8
-sh> sudo docker tag dev/centos7-jdk8 linux7-3:5000/dev/centos7-jdk8:1.0
-sh> sudo docker push linux7-3:5000/dev/centos7-jdk8
-sh> sudo docker push linux7-3:5000/dev/centos7-jdk8:1.0 #latest=1.0
+sh> sudo docker tag dev/centos7-jdk8 linux7-2:5000/dev/centos7-jdk8
+sh> sudo docker tag dev/centos7-jdk8 linux7-2:5000/dev/centos7-jdk8:1.0
+sh> sudo docker push linux7-2:5000/dev/centos7-jdk8
+sh> sudo docker push linux7-2:5000/dev/centos7-jdk8:1.0 #latest=1.0
 ```
 
 
