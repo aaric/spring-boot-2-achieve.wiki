@@ -53,6 +53,7 @@ sh> sudo systemctl restart docker
 ```
 
 5. 上次本地镜像到Registry仓库
+
 - 编辑Dockerfile文件
 ```dockerfile
 # CentOS 7 with JDK 8
@@ -71,6 +72,7 @@ ADD jdk-8u172-linux-x64.tar.gz /usr/java
 ENV JAVA_HOME /usr/java/jdk1.8.0_172
 ENV PATH $PATH:$JAVA_HOME/bin
 ```
+
 - 执行Push操作
 ```bash
 sh> sudo docker build -t dev/centos7-jdk8:latest -t dev/centos7-jdk8:1.0 .
