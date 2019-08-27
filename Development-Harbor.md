@@ -67,10 +67,10 @@ MAINTAINER Aaric
 
 RUN mkdir /usr/java
 
-ADD jdk-8u172-linux-x64.tar.gz /usr/java
-
 ENV JAVA_HOME /usr/java/jdk1.8.0_172
 ENV PATH $PATH:$JAVA_HOME/bin
+
+ADD jdk-8u172-linux-x64.tar.gz /usr/java
 ```
 
 - 执行Push操作
