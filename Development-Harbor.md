@@ -45,7 +45,7 @@ sh> sudo vim /etc/docker/daemon.json
 ///vim
 {
   "registry-mirrors": ["http://hub-mirror.c.163.com"],
-  "insecure-registries": ["linux7-2:5000"]
+  "insecure-registries": ["http://linux7-2:5000"]
 }
 sh> sudo systemctl daemon-reload
 sh> sudo systemctl restart docker
