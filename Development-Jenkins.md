@@ -2,4 +2,22 @@
 
 > Jenkins是一个开源软件项目，是基于Java开发的一种持续集成工具，用于监控持续重复的工作，旨在提供一个开放易用的软件平台，使软件的持续集成变成可能。
 
+
+## 附录一：Jenkins检查更新站点问题
+```bash
+# 修改检查网络配置，切换google为baidu
+sh> sudo vim /var/lib/jenkins/updates/default.json
+# 设置默认清华大学更新站点
+sh> sudo vim /var/lib/jenkins/hudson.model.UpdateCenter.xml
+///vim
+<?xml version='1.1' encoding='UTF-8'?>
+<sites>
+  <site>
+    <id>default</id>
+    <url>https://mirrors.tuna.tsinghua.edu.cn/jenkins/updates/update-center.json</url>
+  </site>
+</sites>
+///
+```
+
 (待完善...)
