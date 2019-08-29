@@ -24,7 +24,7 @@ incarcloud:
       title: 英卡项目在线API文档
       description: 本文档包含该项目全部业务接口，注意保密。
       service-url: http://localhost:9090/doc.html
-      version: 0.2.1-SNAPSHOT
+      version:1.0-milestone
   auth: # JWT配置，推荐APP项目使用该鉴权模式
     jwt:
       secret-key: secret
