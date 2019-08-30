@@ -27,6 +27,6 @@ sh> sudo vim /var/lib/jenkins/hudson.model.UpdateCenter.xml
 ## 附录二：解决`Got permission denied while trying...`问题
 ```bash
 # https://www.qiuzhi99.com/articles/an-zhuang-docker-yi
-sh> sudo usermod -aG docker jenkins #需要重新登录
+sh> sudo usermod -aG docker jenkins # Reboot Or ReLogin
 sh> cat /etc/group | grep docker
 ```
