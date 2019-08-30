@@ -83,10 +83,10 @@ sh> sudo docker run --name jdk8 -it local/centos7-jdk8 /bin/bash
 root> java -version
 
 # 公共镜像只能由admin维护
-sh> sudo docker tag local/centos7-jdk8 linux7-3:5000/library/centos7-jdk8
-sh> sudo docker tag local/centos7-jdk8 linux7-3:5000/library/centos7-jdk8:1.0
-sh> sudo docker push linux7-3:5000/library/centos7-jdk8
-sh> sudo docker push linux7-3:5000/library/centos7-jdk8:1.0
+sh> sudo docker tag local/centos7-jdk8 linux7-2:5000/library/centos7-jdk8
+sh> sudo docker tag local/centos7-jdk8 linux7-2:5000/library/centos7-jdk8:1.0
+sh> sudo docker push linux7-2:5000/library/centos7-jdk8
+sh> sudo docker push linux7-2:5000/library/centos7-jdk8:1.0
 
 # 普通用户只能推送私有镜像到自己的项目目录
 sh> sudo docker tag local/centos7-jdk8 linux7-2:5000/dev/centos7-jdk8
