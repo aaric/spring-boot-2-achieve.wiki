@@ -3,6 +3,9 @@
 > Jenkins是一个开源软件项目，是基于Java开发的一种持续集成工具，用于监控持续重复的工作，旨在提供一个开放易用的软件平台，使软件的持续集成变成可能。
 
 
+(待完善...)
+
+
 ## 附录一：Jenkins检查更新站点问题
 ```bash
 # 修改检查网络配置，切换google为baidu
@@ -27,5 +30,3 @@ sh> sudo vim /var/lib/jenkins/hudson.model.UpdateCenter.xml
 sh> sudo usermod -aG docker jenkins #需要重新登录
 sh> cat /etc/group | grep docker
 ```
-
-(待完善...)
