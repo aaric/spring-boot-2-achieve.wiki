@@ -25,6 +25,7 @@ sh> sudo vim /var/lib/jenkins/hudson.model.UpdateCenter.xml
 ```bash
 # https://www.qiuzhi99.com/articles/an-zhuang-docker-yi
 sh> sudo usermod -aG docker jenkins #需要重新登录
+sh> cat /etc/group | grep docker
 ```
 
 (待完善...)
