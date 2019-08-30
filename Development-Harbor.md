@@ -76,7 +76,7 @@ ADD jdk-8u172-linux-x64.tar.gz /usr/java
 - 执行Push操作
 ```bash
 # 使用Dockerfile编译镜像
-sh> sudo docker build -t local/centos7-jdk8:latest -t dev/centos7-jdk8:1.0 .
+sh> sudo docker build -t local/centos7-jdk8:latest -t local/centos7-jdk8:1.0 .
 
 # 测试Dockerfile镜像
 sh> sudo docker run --name jdk8 -it local/centos7-jdk8 /bin/bash
