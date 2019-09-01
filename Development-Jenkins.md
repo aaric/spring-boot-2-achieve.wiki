@@ -30,3 +30,13 @@ sh> sudo vim /var/lib/jenkins/hudson.model.UpdateCenter.xml
 sh> sudo usermod -aG docker jenkins # Reboot Or ReLogin
 sh> getent group docker # cat /etc/group | grep docker
 ```
+
+
+## 附录三：hdp离线下载
+```bash
+# Rule:
+#   https://mirrors.tuna.tsinghua.edu.cn/jenkins/plugins/_name_/_version_/_name_.hpi
+# 1._name_: 插件名称，例如：https://plugins.jenkins.io/mailer，即：mailer
+# 2._version_: 插件版本，例如：1.25
+sh> wget https://mirrors.tuna.tsinghua.edu.cn/jenkins/plugins/mailer/1.25/mailer.hpi
+```
