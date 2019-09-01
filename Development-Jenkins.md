@@ -32,7 +32,7 @@ sh> getent group docker # cat /etc/group | grep docker
 ```
 
 
-## 附录三：hdp离线下载
+## 附录三：国内站点hdp文件离线下载
 ```bash
 # Rule:
 #   https://mirrors.tuna.tsinghua.edu.cn/jenkins/plugins/_name_/_version_/_name_.hpi
