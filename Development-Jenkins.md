@@ -38,5 +38,5 @@ sh> getent group docker # cat /etc/group | grep docker
 #   https://mirrors.tuna.tsinghua.edu.cn/jenkins/plugins/_name_/_version_/_name_.hpi
 # 1._name_: 插件名称，例如：https://plugins.jenkins.io/mailer，即：mailer
 # 2._version_: 插件版本，例如：1.25
-sh> wget https://mirrors.tuna.tsinghua.edu.cn/jenkins/plugins/mailer/1.25/mailer.hpi
+sh> wget https://mirrors.tuna.tsinghua.edu.cn/jenkins/plugins/mailer/1.25/mailer.hpi -O mailer-1.25.hpi
 ```
