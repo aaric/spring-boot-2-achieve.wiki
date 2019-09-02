@@ -59,7 +59,7 @@ sh> sudo systemctl restart docker
 # CentOS 7 with JDK 8
 # Author: Aaric
 # Version: 1.0
-# Build: sudo docker build -t dev/centos7-jdk8:latest -t dev/centos7-jdk8:1.0 .
+# Build: sudo docker build -t -t dev/centos7-jdk8:1.0 .
 # Usage: sudo docker run --name jdk8 -it dev/centos7-jdk8:1.0 /bin/bash
 FROM centos:7.6.1810
 
@@ -83,14 +83,14 @@ sh> sudo docker run --name jdk8 -it local/centos7-jdk8 /bin/bash
 root> java -version
 
 # 公共镜像只能由admin维护
-sh> sudo docker tag local/centos7-jdk8 linux7-2:5000/library/centos7-jdk8
-sh> sudo docker tag local/centos7-jdk8 linux7-2:5000/library/centos7-jdk8:1.0
+sh> sudo docker tag local/centos7-jdk8:1.0 linux7-2:5000/library/centos7-jdk8
+sh> sudo docker tag local/centos7-jdk8:1.0 linux7-2:5000/library/centos7-jdk8:1.0
 sh> sudo docker push linux7-2:5000/library/centos7-jdk8
 sh> sudo docker push linux7-2:5000/library/centos7-jdk8:1.0
 
 # 普通用户只能推送私有镜像到自己的项目目录
-sh> sudo docker tag local/centos7-jdk8 linux7-2:5000/dev/centos7-jdk8
-sh> sudo docker tag local/centos7-jdk8 linux7-2:5000/dev/centos7-jdk8:1.0
+sh> sudo docker tag local/centos7-jdk8:1.0 linux7-2:5000/dev/centos7-jdk8
+sh> sudo docker tag local/centos7-jdk8:1.0 linux7-2:5000/dev/centos7-jdk8:1.0
 sh> sudo docker push linux7-2:5000/dev/centos7-jdk8
 sh> sudo docker push linux7-2:5000/dev/centos7-jdk8:1.0 #latest=1.0
 ```
