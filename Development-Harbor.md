@@ -59,8 +59,8 @@ sh> sudo systemctl restart docker
 # CentOS 7 with JDK 8
 # Author: Aaric
 # Version: 1.0
-# Build: sudo docker build -t -t dev/centos7-jdk8:1.0 .
-# Usage: sudo docker run --name jdk8 -it dev/centos7-jdk8:1.0 /bin/bash
+# Build: docker build -t local/centos7-jdk8:1.0 .
+# Shell: docker run --name jdk8 -it local/centos7-jdk8:1.0 /bin/bash
 FROM centos:7.6.1810
 
 MAINTAINER Aaric
