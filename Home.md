@@ -45,7 +45,7 @@ incarcloud:
     username: account@incarcloud.com
     password: secret
   sms: # Aliyun OR Huawei, Others...
-    dysms: # Aliyun SMS 配置
+    dysms: # Dysms配置
       endpoint: cn-hangzhou
       regionId: cn-hangzhou
       connectTimeout: 10000
@@ -54,7 +54,7 @@ incarcloud:
       accessKeyId: yourid
       accessKeySecret: yoursecret
   push: # 极光推送 OR 个推服务
-    jiguang: # 极光推送配置
+    jiguang: # JPush配置
       appKey: yourkey
       masterSecret: yoursecret
       apnsProduction: false
