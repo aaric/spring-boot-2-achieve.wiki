@@ -36,7 +36,7 @@
 ```bash
 #!/bin/sh
 # Remove Old Jars
-rm -f ./*.jar
+rm -f *.jar
 
 
 # Copy New Jars
