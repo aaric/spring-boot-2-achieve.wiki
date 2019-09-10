@@ -67,9 +67,9 @@ do
   twoU=`echo $two | perl -pe 's/.*/\u$&/'`
   three=`echo $name | cut -d "-" -f 3`
   threeU=`echo $three | perl -pe 's/.*/\u$&/'`
-  jarName="$oneU""$twoU""$threeU""Jar"
+  jarName="$one""$twoU""$threeU""Jar"
 
-  rm -f "$jarName""2"
+  rm -f "$jarName"
   ln -s "$deployBaseDir""$name""-""$deployVersion"".jar" "$jarName"
 done
 ```
