@@ -32,7 +32,51 @@
 (待完善...)
 
 
-## 附录一：Android Gradle 3.x版本替换2.x版本对照表参考
+## 附录一：自动复制jar和刷新links脚本
+```bash
+#!/bin/sh
+# Remove Old Jars
+rm -f ./*.jar
+
+
+# Copy New Jars
+projectDir="smart-key_dev"
+deployBaseDir="~/smart-key_jar/"
+deployVersion="1.0.0-SNAPSHOT"
+
+deployJarNames=(
+  "sparrow-cmd-task"
+  "sparrow-web-app"
+  "sparrow-web-plat"
+)
+
+for name in ${deployJarNames[@]}
+do
+  cp "../""$projectDir""/""$name""/build/libs/""$name""-""$deployVersion"".jar" .
+done
+
+
+# Refresh Links
+cd ..
+deployBaseDir="smart-key_jar/"
+
+for name in ${deployJarNames[@]}
+do
+  one=`echo $name | cut -d "-" -f 1`
+  oneU=`echo $one | perl -pe 's/.*/\u$&/'`
+  two=`echo $name | cut -d "-" -f 2`
+  twoU=`echo $two | perl -pe 's/.*/\u$&/'`
+  three=`echo $name | cut -d "-" -f 3`
+  threeU=`echo $three | perl -pe 's/.*/\u$&/'`
+  jarName="$oneU""$twoU""$threeU""Jar"
+
+  rm -f "$jarName""2"
+  ln -s "$deployBaseDir""$name""-""$deployVersion"".jar" "$jarName"
+done
+```
+
+
+## 附录二：Android Gradle 3.x版本替换2.x版本对照表参考
 |序号|3.x版|2.x版本|备注|
 |:-:|:---:|:----:|---|
 |1|`implement`|~~compile~~|使用了该命令编译的依赖，它仅仅对当前的`Moudle`提供接口|
