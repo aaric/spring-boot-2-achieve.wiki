@@ -40,8 +40,8 @@ rm -f ./*.jar
 
 
 # Copy New Jars
-projectDir="smart-key_dev"
-deployBaseDir="~/smart-key_jar/"
+projectDir="spring-boot-2-achieve"
+deployBaseDir="spring-boot-2-achieve_jar/"
 deployVersion="1.0.0-SNAPSHOT"
 
 deployJarNames=(
