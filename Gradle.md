@@ -41,7 +41,6 @@ rm -f ./*.jar
 
 # Copy New Jars
 projectDir="spring-boot-2-achieve"
-deployBaseDir="spring-boot-2-achieve_jar/"
 deployVersion="1.0.0-SNAPSHOT"
 
 deployJarNames=(
@@ -58,7 +57,7 @@ done
 
 # Refresh Links
 cd ..
-deployBaseDir="smart-key_jar/"
+deployBaseDir="spring-boot-2-achieve_jar/"
 
 for name in ${deployJarNames[@]}
 do
