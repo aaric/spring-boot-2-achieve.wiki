@@ -1,6 +1,7 @@
 ![Jenkins Logo](https://github.com/aaric/spring-boot-2-achieve/raw/master/docs/images/pipeline-jenkins.png)
 
 > Jenkins是一个开源软件项目，是基于Java开发的一种持续集成工具，用于监控持续重复的工作，旨在提供一个开放易用的软件平台，使软件的持续集成变成可能。
+> Jenkins推出了BlueOcean UI，其目的就是让程序员执行任务时，降低工作流程的复杂度和提升工作流程的清晰度。
 
 
 (待完善...)
