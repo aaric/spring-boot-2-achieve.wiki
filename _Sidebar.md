@@ -3,10 +3,10 @@
 
 
 ## 起步
-1. [Gradle](https://github.com/aaric/spring-boot-2-achieve/wiki/Gradle "Gradle")
-    - [CheckStyle](https://github.com/aaric/spring-boot-2-achieve/wiki/Gradle#checkstyle "CheckStyle")
-    - [FindBugs](https://github.com/aaric/spring-boot-2-achieve/wiki/Gradle#findbugs "FindBugs")
-    - [Cobertura OR Jacoco](https://github.com/aaric/spring-boot-2-achieve/wiki/Gradle#cobertura-or-jacoco "Cobertura OR Jacoco")
+1. [Gradle](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Gradle "Gradle")
+    - [CheckStyle](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Gradle#checkstyle "CheckStyle")
+    - [FindBugs](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Gradle#findbugs "FindBugs")
+    - [Cobertura OR Jacoco](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Gradle#cobertura-or-jacoco "Cobertura OR Jacoco")
 
 2. [开发流程](https://github.com/aaric/spring-boot-2-achieve/wiki/Framework "开发流程")
     - [国际化](https://github.com/aaric/spring-boot-2-achieve/wiki/Framework#%E5%9B%BD%E9%99%85%E5%8C%96 "国际化")
