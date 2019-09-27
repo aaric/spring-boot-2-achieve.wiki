@@ -35,14 +35,14 @@ incarcloud:
     ftp: # FTP配置
       port: 127.0.0.1
       hostname: 21
-      username: anonymous
+      account: anonymous
       secret: anonymous
       connectTimeout: 60000
       dataTimeout: 60000
   email: # Email配置
     host: smtp.incarcloud.com
     port: 25
-    username: account@incarcloud.com
+    account: account@incarcloud.com
     secret: secret
   sms: # Aliyun OR Huawei, Others...
     dysms: # Dysms配置
