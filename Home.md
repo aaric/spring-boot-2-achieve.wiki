@@ -36,7 +36,7 @@ incarcloud:
       port: 127.0.0.1
       hostname: 21
       username: anonymous
-      password: anonymous
+      secret: anonymous
       connectTimeout: 60000
       dataTimeout: 60000
   email: # Email配置
