@@ -43,7 +43,7 @@ incarcloud:
     host: smtp.incarcloud.com
     port: 25
     username: account@incarcloud.com
-    password: secret
+    secret: secret
   sms: # Aliyun OR Huawei, Others...
     dysms: # Dysms配置
       endpoint: cn-hangzhou
