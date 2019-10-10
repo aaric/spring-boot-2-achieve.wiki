@@ -48,4 +48,4 @@ sh> wget https://mirrors.tuna.tsinghua.edu.cn/jenkins/plugins/mailer/1.25/mailer
 2. GitLab配置
     - Sidebar Location: Settings -> Integrations
     - Token Generate: `openssl rand -hex 10`
-    - Webhooks URL Template: http://jenkins.incarcloud.com/buildByToken/buildWithParameters?job=JOB_NAME&token=TOKEN_NAME
+    - Webhooks URL Template: `http://jenkins.incarcloud.com/buildByToken/buildWithParameters?job=JOB_NAME&token=TOKEN_NAME`
