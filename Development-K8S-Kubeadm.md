@@ -245,11 +245,61 @@ sh> netstat -ntpl | grep 10250  # kill -9 ${pid}
 ```
 
 ## 7. 测试k8s集群
+1. k8s cluster info
 ```bash
-# su - root
+# su - admin
+sh> kubectl cluster-info
+```
+
+2. k8s component status
+```bash
+# su - admin
+sh> kubectl get componentstatuses
+```
+
+3. k8s node info
+```bash
+# su - admin
+sh> kubectl get nodes
+```
+
+4. kubectl command
+```bash
+# create
 sh> kubectl create deployment nginx --image=nginx:1.14.2
 sh> kubectl expose deployment nginx --port=80 --type=NodePort
 sh> kubectl get pods,svc
+
+# delete
+sh> kubectl delete deployment nginx
+sh> kubectl delete service nginx
+```
+
+5. yaml
+    - 5.1 pod
+```bash
+# su - admin
+sh> tee hello-world-pod.yaml <<-EOF
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello-world
+spec:
+  restartPolicy: OnFailure
+  containers:
+    - name: hello-world
+      image: centos:7.6.1810
+      command: ["/bin/echo", "hello", "word"]
+EOF
+sh> kubectl create -f hello-world-pod.yaml
+sh> kubectl get pod hello-world
+sh> kubectl get pod hello-world --output yaml  # json
+sh> kubectl get pods hello-world --output=go-template --template={{.status.phase}}
+sh> kubectl describe pod hello-world
+sh> kubectl logs hello-world
+sh> kubectl delete pod hello-world
+sh> kubectl delete pod --all
+sh> kubectl replace -f hello-world-pod.yaml --force
 ```
 
 
