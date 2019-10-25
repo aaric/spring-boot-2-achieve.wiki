@@ -247,7 +247,7 @@ sh> rm -f /etc/kubernetes/pki/ca.crt
 sh> netstat -ntpl | grep 10250  # kill -9 ${pid}
 ```
 
-## 7. 测试k8s集群
+## 7. 熟悉kubectl实用命令
 1. k8s cluster info
 ```bash
 # su - admin
@@ -304,7 +304,7 @@ sh> kubectl delete pod hello-world
 sh> kubectl delete pod --all
 sh> kubectl replace -f hello-world-pod.yaml --force
 ```
-    - 5.2 Secret
+    - 5.1 Secret
 ```bash
 # su - admin
 # secret
