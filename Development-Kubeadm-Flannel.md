@@ -224,6 +224,7 @@ sh> kubectl apply -f kube-flannel.yml
 sh> kubectl get pods -n kube-system
 ```
 
+
 ## 6. 部署Node节点
 ```bash
 # su - root
@@ -266,7 +267,7 @@ sh> kubectl get componentstatuses
 sh> kubectl get nodes
 ```
 
-### 7.4 kubectl command
+### 7.4 kubectl create
 ```bash
 # create
 sh> kubectl create deployment nginx --image=nginx:1.14.2
