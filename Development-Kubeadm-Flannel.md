@@ -248,26 +248,108 @@ sh> rm -f /etc/kubernetes/pki/ca.crt
 sh> netstat -ntpl | grep 10250  # kill -9 ${pid}
 ```
 
-## 7. 熟悉kubectl实用命令
-### 7.1 k8s cluster info
+
+## 7. 部署Web UI（Dashboard）
+### 7.1 创建Dashboard
+```bash
+# su - root
+# k8s-master
+sh> wget -O kubernetes-dashboard.yaml https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.0-beta5/aio/deploy/recommended.yaml
+sh> sed -i 's/k8s.gcr.io/ik8share/g' kubernetes-dashboard.yaml
+sh> vim kubernetes-dashboard.yaml
+///vim
+## 'kind: Service'
+spec:
+  type: NodePort  # add type
+  ports:
+    - port: 443
+      targetPort: 8443
+      nodePort: 30000  # add nodePort
+///
+sh> kubectl apply -f kubernetes-dashboard.yaml
+sh> kubectl get pods,svc -n kubernetes-dashboard
+sh> kubectl logs -f kubernetes-dashboard-6b86b44f87-zrk8x -n kubernetes-dashboard
+
+# browser
+## chrome.exe --test-type --ignore-certificate-errors
+## open https://linux7-1:30000
+```
+
+### 7.2 创建Dashboard认证令牌（YAML文件，推荐）
+```bash
+# su - root
+# k8s-master
+sh> tee kubernetes-dashboard-admin.yaml <<-EOF
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dashboard-admin
+  namespace: kube-system
+---
+kind: ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1beta1
+metadata:
+  name: dashboard-admin
+subjects:
+  - kind: ServiceAccount
+    name: dashboard-admin
+    namespace: kube-system
+roleRef:
+  kind: ClusterRole
+  name: cluster-admin
+  apiGroup: rbac.authorization.k8s.io
+EOF
+sh> kubectl apply -f kubernetes-dashboard-admin.yaml
+sh> kubectl get secret -n kube-system
+sh> kubectl describe secret dashboard-admin-token-xql9j -n kube-system
+```
+
+### 7.3 创建Dashboard认证令牌（命令参数，了解）
+```bash
+# su - root
+# k8s-master
+sh> kubectl create serviceaccount dashboard-admin -n kube-system
+sh> kubectl create clusterrolebinding  dashboard-admin --clusterrole=cluster-admin --serviceaccount=kube-system:dashboard-admin
+sh> kubectl describe secrets -n kube-system $(kubectl -n kube-system get secret | awk '/dashboard-admin/{print $1}')
+```
+
+
+## 8 普通用户使用kubectl命令工具
+```bash
+# su - admin
+# admin.conf
+sh> mkdir -p $HOME/.kube
+sh> sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sh> sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+# add admin to docker group
+sh> sudo usermod -aG docker admin  # relogin
+
+# test
+sh> kubectl get nodes
+sh> kubectl get pods,svc -n kube-system
+```
+
+## 9. 熟悉kubectl实用命令
+### 9.1 k8s cluster info
 ```bash
 # su - admin
 sh> kubectl cluster-info
 ```
 
-### 7.2 k8s component status
+### 9.2 k8s component status
 ```bash
 # su - admin
 sh> kubectl get componentstatuses
 ```
 
-### 7.3 k8s node info
+### 9.3 k8s node info
 ```bash
 # su - admin
 sh> kubectl get nodes
 ```
 
-### 7.4 kubectl create
+### 9.4 kubectl create
 ```bash
 # create
 sh> kubectl create deployment nginx --image=nginx:1.14.2
@@ -279,11 +361,11 @@ sh> kubectl delete deployment nginx
 sh> kubectl delete service nginx
 ```
 
-### 7.5 yaml
-#### 7.5.1 Pod
+### 9.5 yaml
+#### 9.5.1 Pod
 ```bash
 # su - admin
-sh> tee hello-world-pod.yaml <<-EOF
+sh> tee hello-world-pod.yaml <<-'EOF'
 apiVersion: v1
 kind: Pod
 metadata:
@@ -306,7 +388,7 @@ sh> kubectl delete pod --all
 sh> kubectl replace -f hello-world-pod.yaml --force
 ```
 
-#### 7.5.2 Secret
+#### 9.5.2 Secret
 ```bash
 # su - admin
 # secret
@@ -341,7 +423,7 @@ sh> kubectl create -f image-busybox-pod.yaml
 sh> kubectl get pod busybox -o wide
 ```
 
-#### 7.5.3 Pod Env
+#### 9.5.3 Pod Env
 ```bash
 # su - admin
 sh> tee hello-env-pod.yaml <<-'EOF'
@@ -368,7 +450,7 @@ sh> kubectl create -f hello-env-pod.yaml
 sh> kubectl logs -f hello-env
 ```
 
-#### 7.5.4 Pod Volume
+#### 9.5.4 Pod Volume
 ```bash
 # su - admin
 sh> tee hello-volume-pod.yaml <<-EOF
@@ -394,7 +476,7 @@ sh> kubectl apply -f hello-volume-pod.yaml
 sh> kubectl get pod hello-volume -o wide
 ```
 
-#### 7.5.5 Query
+#### 9.5.5 Query
 ```bash
 # su - admin
 sh> kubectl get event
@@ -406,85 +488,136 @@ sh> kubectl exec nginx-59d7cd6545-gn8gx -- date
 sh> kubectl exec -it nginx-59d7cd6545-gn8gx /bin/bash
 ```
 
-
-## 8. 部署Web UI（Dashboard）
-### 8.1 创建Dashboard
-```bash
-# su - root
-# k8s-master
-sh> wget -O kubernetes-dashboard.yaml https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.0-beta5/aio/deploy/recommended.yaml
-sh> sed -i 's/k8s.gcr.io/ik8share/g' kubernetes-dashboard.yaml
-sh> vim kubernetes-dashboard.yaml
-///vim
-## 'kind: Service'
-spec:
-  type: NodePort  # add type
-  ports:
-    - port: 443
-      targetPort: 8443
-      nodePort: 30000  # add nodePort
-///
-sh> kubectl apply -f kubernetes-dashboard.yaml
-sh> kubectl get pods,svc -n kubernetes-dashboard
-sh> kubectl logs -f kubernetes-dashboard-6b86b44f87-zrk8x -n kubernetes-dashboard
-
-# browser
-## chrome.exe --test-type --ignore-certificate-errors
-## open https://linux7-1:30000
-```
-
-### 8.2 创建Dashboard认证令牌（YAML文件，推荐）
-```bash
-# su - root
-# k8s-master
-sh> tee kubernetes-dashboard-admin.yaml <<-EOF
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: dashboard-admin
-  namespace: kube-system
----
-kind: ClusterRoleBinding
-apiVersion: rbac.authorization.k8s.io/v1beta1
-metadata:
-  name: dashboard-admin
-subjects:
-  - kind: ServiceAccount
-    name: dashboard-admin
-    namespace: kube-system
-roleRef:
-  kind: ClusterRole
-  name: cluster-admin
-  apiGroup: rbac.authorization.k8s.io
-EOF
-sh> kubectl apply -f kubernetes-dashboard-admin.yaml
-sh> kubectl get secret -n kube-system
-sh> kubectl describe secret dashboard-admin-token-xql9j -n kube-system
-```
-
-### 8.3 创建Dashboard认证令牌（命令参数，了解）
-```bash
-# su - root
-# k8s-master
-sh> kubectl create serviceaccount dashboard-admin -n kube-system
-sh> kubectl create clusterrolebinding  dashboard-admin --clusterrole=cluster-admin --serviceaccount=kube-system:dashboard-admin
-sh> kubectl describe secrets -n kube-system $(kubectl -n kube-system get secret | awk '/dashboard-admin/{print $1}')
-```
-
-
-## 9. 普通用户使用kubectl命令工具
+#### 9.5.6 Replication Controller
 ```bash
 # su - admin
-# admin.conf
-sh> mkdir -p $HOME/.kube
-sh> sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-sh> sudo chown $(id -u):$(id -g) $HOME/.kube/config
+sh> tee nginx-rc.yaml <<-EOF
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: nginx
+spec:
+  replicas: 2
+  selector:
+    app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.14.2
+          ports:
+            - containerPort: 80
+EOF
+sh> kubectl apply -f nginx-rc.yaml
+sh> kubectl get replicationcontroller nginx
+sh> kubectl get pod --selector app=debug --label-columns app
+sh> kubectl label pod nginx-27x6d app=nginx --overwrite
+sh> kubectl scale rc nginx --replicas=3
+sh> kubectl delete rc nginx
+```
 
-# add admin to docker group
-sh> sudo usermod -aG docker admin  # relogin
 
-# test
-sh> kubectl get nodes
-sh> kubectl get pods,svc -n kube-system
+#### 9.5.7 Horizontal Pod Autoscaler
+```bash
+# su - admin
+sh> tee nginx-hpa.yaml <<-EOF
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: nginx
+spec:
+  replicas: 2
+  selector:
+    app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.14.2
+          ports:
+            - containerPort: 80
+---
+apiVersion: autoscaling/v1
+kind: HorizontalPodAutoscaler
+metadata:
+  name: nginx
+spec:
+  scaleTargetRef:
+    kind: ReplicationController
+    name: nginx
+  minReplicas: 1
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 50
+EOF
+sh> kubectl apply -f nginx-hpa.yaml
+sh> kubectl get hpa nginx
+```
+
+
+#### 9.5.8 Rolling Update
+```bash
+# su - admin
+sh> tee nginx-v1-rc.yaml <<-EOF
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: nginx-v1
+spec:
+  replicas: 3
+  selector:
+    app: web
+    version: v1
+  template:
+    metadata:
+      labels:
+        app: web
+        version: v1
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.14.2
+          ports:
+            - containerPort: 80
+              protocol: TCP
+EOF
+sh> kubectl apply -f nginx-v1-rc.yaml
+sh> kubectl get rc nginx
+sh> kubectl get pods --selector app=web
+sh> tee nginx-v2-rc.yaml <<-EOF
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: nginx-v2
+spec:
+  replicas: 3
+  selector:
+    app: web
+    version: v2
+  template:
+    metadata:
+      labels:
+        app: web
+        version: v2
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.14.2
+          ports:
+            - containerPort: 80
+              protocol: TCP
+EOF
+sh> kubectl rollout nginx-v1 -f nginx-v2-rc.yaml --update-period=10s
+# rollout
+sh> kubectl create deployment nginx --image=nginx:1.14.0  # create
+sh> kubectl set image deployment/nginx nginx=nginx:1.14.2  # update
+sh> kubectl rollout undo deployment/nginx  # rollback
+sh> kubectl rollout history deployment/nginx  # history
+sh> kubectl rollout status deploy/nginx  # validate
 ```
 
