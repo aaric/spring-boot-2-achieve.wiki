@@ -31,7 +31,7 @@
     - [SonarQube](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-SonarQube "代码质量管理工具")
     - [Docker](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Docker "应用容器引擎")
     - [Harbor](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Harbor "Docker Registry Server")
-    - [Kubeadm](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-K8S-Kubeadm "Kubeadm of Kubernetes")
+    - [Kubeadm](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Kubeadm-Flannel "Flannel of Kubeadm")
 
 
 ## 考虑应用与服务器安全
