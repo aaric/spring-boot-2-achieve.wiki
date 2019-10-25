@@ -219,7 +219,7 @@ sh> sudo chown $(id -u):$(id -g) $HOME/.kube/config
 # su - root
 # k8s-master
 sh> wget https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
-sh> sed -i 's/quay.io\/coreos/lizhenliang/g' kube-flannel.yml
+sh> sed -i 's/quay.io\/coreos/ik8share/g' kube-flannel.yml
 sh> kubectl apply -f kube-flannel.yml
 sh> kubectl get pods -n kube-system
 ```
@@ -312,7 +312,7 @@ sh> kubectl replace -f hello-world-pod.yaml --force
 # su - root
 # k8s-master
 sh> wget -O kubernetes-dashboard.yaml https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.0-beta5/aio/deploy/recommended.yaml
-sh> sed -i 's/k8s.gcr.io/kubernetesui/g' kubernetes-dashboard.yaml
+sh> sed -i 's/k8s.gcr.io/ik8share/g' kubernetes-dashboard.yaml
 sh> vim kubernetes-dashboard.yaml
 ///vim
 ## 'kind: Service'
