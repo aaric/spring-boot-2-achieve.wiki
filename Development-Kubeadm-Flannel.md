@@ -279,7 +279,7 @@ sh> kubectl delete service nginx
 ```
 
 5. yaml
-    - 5.1 pod
+    - 5.1 Pod
 ```bash
 # su - admin
 sh> tee hello-world-pod.yaml <<-EOF
@@ -303,6 +303,40 @@ sh> kubectl logs hello-world
 sh> kubectl delete pod hello-world
 sh> kubectl delete pod --all
 sh> kubectl replace -f hello-world-pod.yaml --force
+```
+    - 5.2 Secret
+```bash
+# su - admin
+# secret
+# @see https://kubernetes.io/zh/docs/concepts/containers/images/
+sh> docker login -u ik8share
+sh> export DOCKER_CFG_DATA=`cat ~/.docker/config.json | base64`
+sh> tee image-pull-secret.yaml <<-EOF
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ik8share-secret
+data:
+  .dockerconfigjson: ${DOCKER_CFG_DATA}
+type: kubernetes.io/dockerconfigjson
+EOF
+sh> kubectl create -f image-pull-secret.yaml
+
+# pull
+sh> tee image-busybox-pod.yaml <<-EOF
+apiVersion: v1
+kind: Pod
+metadata:
+  name: busybox
+spec:
+  containers:
+    - name: busybox
+      image: ik8share/busybox
+  imagePullSecrets:
+    - name: ik8share-secret
+EOF
+sh> kubectl create -f image-busybox-pod.yaml
+sh> kubectl get pod busybox -o wide
 ```
 
 
