@@ -248,25 +248,25 @@ sh> netstat -ntpl | grep 10250  # kill -9 ${pid}
 ```
 
 ## 7. 熟悉kubectl实用命令
-1. k8s cluster info
+### 7.1 k8s cluster info
 ```bash
 # su - admin
 sh> kubectl cluster-info
 ```
 
-2. k8s component status
+### 7.2 k8s component status
 ```bash
 # su - admin
 sh> kubectl get componentstatuses
 ```
 
-3. k8s node info
+### 7.3 k8s node info
 ```bash
 # su - admin
 sh> kubectl get nodes
 ```
 
-4. kubectl command
+### 7.4 kubectl command
 ```bash
 # create
 sh> kubectl create deployment nginx --image=nginx:1.14.2
@@ -278,8 +278,8 @@ sh> kubectl delete deployment nginx
 sh> kubectl delete service nginx
 ```
 
-5. yaml
-    - 5.1 Pod
+### 7.5 yaml
+#### 7.5.1 Pod
 ```bash
 # su - admin
 sh> tee hello-world-pod.yaml <<-EOF
@@ -304,7 +304,8 @@ sh> kubectl delete pod hello-world
 sh> kubectl delete pod --all
 sh> kubectl replace -f hello-world-pod.yaml --force
 ```
-    - 5.1 Secret
+
+#### 7.5.2 Secret
 ```bash
 # su - admin
 # secret
