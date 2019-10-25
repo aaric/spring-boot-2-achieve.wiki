@@ -341,6 +341,71 @@ sh> kubectl create -f image-busybox-pod.yaml
 sh> kubectl get pod busybox -o wide
 ```
 
+#### 7.5.3 Pod Env
+```bash
+# su - admin
+sh> tee hello-env-pod.yaml <<-'EOF'
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello-env
+spec:
+  restartPolicy: OnFailure
+  containers:
+    - name: hello-env
+      image: centos:7.6.1810
+      env:
+        - name: MSG_HELLO
+          value: "hello world"
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+      command: ["/bin/sh", "-c"]
+      args: ["/bin/echo \"${MSG_HELLO} from ${POD_NAME}\""]
+EOF
+sh> kubectl create -f hello-env-pod.yaml
+sh> kubectl logs -f hello-env
+```
+
+#### 7.5.4 Pod Volume
+```bash
+# su - admin
+sh> tee hello-volume-pod.yaml <<-EOF
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello-volume
+spec:
+  restartPolicy: OnFailure
+  containers:
+    - name: hello-volume
+      image: centos:7.6.1810
+      command: ["/bin/bash", "-c", "echo \"hello world\" >> /data/hello"]
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      hostPath:
+        path: /tmp
+EOF
+sh> kubectl apply -f hello-volume-pod.yaml
+sh> kubectl get pod hello-volume -o wide
+```
+
+#### 7.5.5 Query
+```bash
+# su - admin
+sh> kubectl get event
+sh> kubectl describe pod nginx-59d7cd6545-gn8gx
+sh> kubectl logs -f nginx-59d7cd6545-gn8gx
+sh> kubectl get pod nginx-59d7cd6545-gn8gx \
+  --template="{{range .status.containerStatueses}}{{.lastState.terminated.messge}}{{end}}"
+sh> kubectl exec nginx-59d7cd6545-gn8gx -- date
+sh> kubectl exec -it nginx-59d7cd6545-gn8gx /bin/bash
+```
+
 
 ## 8. 部署Web UI（Dashboard）
 ### 8.1 创建Dashboard
