@@ -613,6 +613,7 @@ spec:
               protocol: TCP
 EOF
 sh> kubectl rollout nginx-v1 -f nginx-v2-rc.yaml --update-period=10s
+sh> kubectl delete -f nginx-v1-rc.yaml  # delete by v1
 # rollout
 sh> kubectl create deployment nginx --image=nginx:1.14.0  # create
 sh> kubectl set image deployment/nginx nginx=nginx:1.14.2  # update
