@@ -62,7 +62,7 @@ incarcloud:
     amap: # 高德地图配置
       hostname: restapi.amap.com
       key: yourkey
-    gpsspg: # gpsspg.com
+    gpsspg: # 基站定位
       oid: youroid
       key: yourkey
 ```
