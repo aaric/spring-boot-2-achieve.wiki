@@ -394,7 +394,7 @@ sh> kubectl replace -f hello-world-pod.yaml --force
 # secret
 # @see https://kubernetes.io/zh/docs/concepts/containers/images/
 sh> docker login -u ik8share
-sh> export DOCKER_CFG_DATA=`cat ~/.docker/config.json | base64`
+sh> export DOCKER_CFG_DATA=`cat ~/.docker/config.json | base64 -w 0`
 sh> tee image-pull-secret.yaml <<-EOF
 apiVersion: v1
 kind: Secret
