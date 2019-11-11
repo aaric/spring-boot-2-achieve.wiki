@@ -1,0 +1,32 @@
+## Docker安装PostgreSQL数据库
+
+### 1. Command
+```bash
+# su - root
+sh> mkdir -p /data/pgdata
+sh> docker run --name db_postgres_10 -v /data/pgdata:/var/lib/postgresql/data \
+  -p 5432:5432 -e POSTGRES_PASSWORD=postgres -d postgres:10.10
+```
+
+### 2. docker-compose
+```bash
+# su - root
+sh> mkdir -p /data/docker/container/db_postgres_10/data
+sh> tee docker-compose.yml <<-'EOF'
+version: '3'
+services:
+  db_postgres_10:
+    restart: always
+    image: postgres:10.10
+    environment:
+      POSTGRES_PASSWORD: postgres
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - /data/docker/container/db_postgres_10/data:/var/lib/postgresql/data/pgdata
+    ports:
+      - 5432:5432
+EOF
+sh> docker-compose up -d  # start
+sh> docker exec -it db_postgres_10_db_postgres_10_1 psql -U postgres  # psql
+sh> docker-compose down -v  # destory
+```
