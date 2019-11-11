@@ -32,7 +32,7 @@
     - [Docker](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Docker "应用容器引擎")
     - [Harbor](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Harbor "Docker Registry Server")
     - [Kubeadm](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Kubeadm-Flannel "Flannel of Kubeadm")
-    - [PostgreSQL](https://https://github.com/aaric/spring-boot-2-achieve/wiki/Development-DB-Postgres "Postgres")
+    - [PostgreSQL](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-DB-Postgres "Postgres")
 
 
 ## 考虑应用与服务器安全
