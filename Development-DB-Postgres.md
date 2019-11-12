@@ -1,3 +1,7 @@
+![PostgreSQL](https://raw.githubusercontent.com/aaric/spring-boot-2-achieve/master/docs/images/pipeline-postgres.png "Postgres")
+
+> PostgreSQL 的 Slogan 是 "世界上最先进的开源关系型数据库"。
+
 ## Docker安装PostgreSQL数据库
 
 ### 1. Command
