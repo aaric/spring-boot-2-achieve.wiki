@@ -31,7 +31,7 @@ services:
       - 5432:5432
 EOF
 sh> docker-compose up -d  # start
-sh> docker exec -it db_postgres_10_db_postgres_10_1 psql -U postgres  # psql
+sh> docker exec -it db_postgres_10_db_postgres_10_1 psql -U postgres  # psql, 容器命名规则：<directory_name>_<tag_name>
 sh> docker-compose down -v  # destory
 ```
 
