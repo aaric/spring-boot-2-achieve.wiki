@@ -1,4 +1,4 @@
-![PostgreSQL](https://raw.githubusercontent.com/aaric/spring-boot-2-achieve/master/docs/images/pipeline-postgres.png "Postgres")
+![PostgreSQL](https://github.com/aaric/spring-boot-2-achieve/raw/master/docs/images/pipeline-postgres.png "Postgres")
 
 > PostgreSQL 的 Slogan 是 "世界上最先进的开源关系型数据库"。
 
