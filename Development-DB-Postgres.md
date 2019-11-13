@@ -50,4 +50,5 @@ sh> sudo vim /data/docker/container/db_postgres_10/data/postgresql.conf
 log_timezone = 'PRC'
 timezone = 'PRC'
 ///
+sh> docker-compose restart
 ```
