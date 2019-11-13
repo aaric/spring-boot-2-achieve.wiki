@@ -30,8 +30,11 @@ services:
     ports:
       - 5432:5432
 EOF
+# 初始化PostgreSQL
 sh> docker-compose up -d  # start
-sh> docker exec -it db_postgres_10_db_postgres_10_1 psql -U postgres  # psql, 容器命名规则：<directory_name>_<tag_name>
+# 初始化容器命名规则：<directory_name>_<tag_name>
+sh> docker exec -it db_postgres_10_db_postgres_10_1 psql -U postgres  # psql
+# 销毁容器
 sh> docker-compose down -v  # destory
 ```
 
