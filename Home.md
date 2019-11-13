@@ -115,7 +115,7 @@ incarcloud:
     - [Docker: 应用容器引擎](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Docker "Docker")
     - [Harbor: Docker Registry Server](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Harbor "Harbor")
     - [Kubeadm: Kubernetes安装工具](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Kubeadm-Flannel "Kubeadm")
-    - [PostgreSQL: 关系型数据库管理系统（ORDBMS）](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-DB-Postgres "Postgres")
+    - [PostgreSQL: 关系型数据库管理系统](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-DB-Postgres "Postgres")
 
 
 ## 考虑应用与服务器安全
