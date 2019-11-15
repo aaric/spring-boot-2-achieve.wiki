@@ -63,14 +63,44 @@ sql> ALTER SEQUENCE log_id_seq RESTART WITH 1;
 ```
 
 
-## 3. 解决PostgreSQL时区问题
-3.1 Command
+## 3. Docker安装PGAdmin4管理平台
+```bash
+# su - root
+# 缓存镜像
+sh> docker pull dpage/pgadmin4:4.15
+# 编写编排文件
+sh> tee docker-compose.yml <<-'EOF'
+version: '3'
+services:
+  dpage-pgadmin4-4_15:
+    restart: always
+    image: dpage/pgadmin4:4.15
+    container_name: dpage-pgadmin4-4_15
+    environment:
+      PGADMIN_DEFAULT_EMAIL: pgadmin@incarcloud.com
+      PGADMIN_DEFAULT_PASSWORD: pgadmin
+    ports:
+      - 54321:80
+EOF
+# 初始化PGAdmin4管理平台
+sh> docker-compose up -d  # start
+# 销毁容器
+sh> docker-compose down -v  # destory
+
+# 访问管理平台
+## 网址：http://<server-ip>:54321
+## 账号密码：pgadmin@incarcloud.com/pgadmin
+```
+
+
+## 4. 解决PostgreSQL时区问题
+4.1 Command
 ```sql
 sql> SET timezone='PRC';  # +08:00
 sql> SHOW timezone;
 ```
 
-3.2 修改postgresql.conf文件
+4.2 修改postgresql.conf文件
 ```bash
 sh> sudo vim /var/lib/docker/volumes/db-postgres-10-data/_data/postgresql.conf
 ///vim
