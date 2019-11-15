@@ -77,7 +77,7 @@ services:
     image: dpage/pgadmin4:4.15
     container_name: dpage-pgadmin4-4_15
     environment:
-      PGADMIN_DEFAULT_EMAIL: pgadmin@incarcloud.com
+      PGADMIN_DEFAULT_EMAIL: pgadmin@gmail.com
       PGADMIN_DEFAULT_PASSWORD: pgadmin
     ports:
       - 54321:80
@@ -89,7 +89,7 @@ sh> docker-compose down -v  # destory
 
 # 访问管理平台
 ## 网址：http://<server-ip>:54321
-## 账号密码：pgadmin@incarcloud.com/pgadmin
+## 账号密码：pgadmin@gmail.com/pgadmin
 ```
 
 
