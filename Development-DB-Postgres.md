@@ -64,9 +64,11 @@ sql> ALTER SEQUENCE log_id_seq RESTART WITH 1;
 
 
 ## 3. Docker安装PGAdmin4管理平台
+
+> 官方参考文档：https://www.pgadmin.org/docs/pgadmin4/development/container_deployment.html
+
 ```bash
 # su - root
-# 参考文档：https://www.pgadmin.org/docs/pgadmin4/development/container_deployment.html
 # 缓存镜像
 sh> docker pull dpage/pgadmin4:4.15
 # 编写编排文件
