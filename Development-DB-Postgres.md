@@ -50,8 +50,18 @@ sh> docker-compose down -v  # destory
 ## 2. 创建testdb数据库并授权
 ```sql
 -- 1. 初始化
-sql> CREATE DATABASE testdb;
+-- ERROR:  invalid locale name: "zh_CN.UTF-8"
+-- locale-gen zh_CN.UTF-8
+sql> CREATE DATABASE testdb
+  WITH OWNER = postgres
+    ENCODING = 'UTF8'
+    TABLESPACE = pg_default
+    LC_COLLATE = 'en_US.UTF-8'
+    LC_CTYPE = 'en_US.UTF-8'
+    CONNECTION LIMIT = -1
+    TEMPLATE template0;
 sql> CREATE USER testdb WITH PASSWORD 'testdb';
+sql> \c testdb
 sql> GRANT ALL ON DATABASE testdb TO testdb;
 sql> GRANT ALL ON ALL TABLES IN SCHEMA public TO testdb;
 
