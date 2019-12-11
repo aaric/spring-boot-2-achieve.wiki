@@ -3,6 +3,7 @@
 > Harbor是一个用于存储和分发Docker镜像的企业级Registry服务器。
 
 1. Install Docker Compose
+
 ```bash
 # https://docs.docker.com/compose/install/
 # 1. Run this command to download the current stable release of Docker Compose:
@@ -15,6 +16,7 @@ sh> docker-compose --version
 ```
 
 2. 安装与配置
+
 ```bash
 sh> sudo usermod -aG docker harbor
 sh> sudo tar -xvf harbor-offline-installer-v1.8.6.tgz -C /opt
@@ -33,14 +35,16 @@ sh> sudo ./install.sh
 ```
 
 3. 更新配置信息
+
 ```bash
 sh> cd /opt/harbor-1.8.6
 sh> sudo ./prepare #更新YML配置文件，需要重启
-sh> sudo docker-compose down -v #必须在/opt/harbor-1.8.6目录下面执行down/up命令
-sh> sudo docker-compose up -d
+sh> docker-compose down -v #必须在/opt/harbor-1.8.6目录下面执行down/up命令
+sh> docker-compose up -d
 ```
 
 4. 指定Registry仓库配置
+
 ```bash
 sh> sudo vim /etc/docker/daemon.json
 ///vim
@@ -56,6 +60,7 @@ sh> sudo systemctl restart docker
 5. 上次本地镜像到Registry仓库
 
 - 编辑Dockerfile文件
+
 ```dockerfile
 # CentOS 7 with JDK 8
 # Author: Aaric
@@ -75,30 +80,32 @@ ADD jdk-8u172-linux-x64.tar.gz /usr/java
 ```
 
 - 执行Push操作
+
 ```bash
 # 使用Dockerfile编译镜像
-sh> sudo docker build -t local/centos7-jdk8:latest -t local/centos7-jdk8:1.0 .
+sh> docker build -t local/centos7-jdk8:latest -t local/centos7-jdk8:1.0 .
 
 # 测试Dockerfile镜像
-sh> sudo docker run --name jdk8 -it local/centos7-jdk8 /bin/bash
+sh> docker run --name jdk8 -it local/centos7-jdk8 /bin/bash
 root> java -version
 
 # 公共镜像只能由admin维护
-sh> sudo docker tag local/centos7-jdk8:1.0 linux7-2:5000/library/centos7-jdk8
-sh> sudo docker tag local/centos7-jdk8:1.0 linux7-2:5000/library/centos7-jdk8:1.0
-sh> sudo docker push linux7-2:5000/library/centos7-jdk8
-sh> sudo docker push linux7-2:5000/library/centos7-jdk8:1.0
+sh> docker tag local/centos7-jdk8:1.0 linux7-2:5000/library/centos7-jdk8
+sh> docker tag local/centos7-jdk8:1.0 linux7-2:5000/library/centos7-jdk8:1.0
+sh> docker push linux7-2:5000/library/centos7-jdk8
+sh> docker push linux7-2:5000/library/centos7-jdk8:1.0
 
 # 普通用户只能推送私有镜像到自己的项目目录
-sh> sudo docker tag local/centos7-jdk8:1.0 linux7-2:5000/dev/centos7-jdk8
-sh> sudo docker tag local/centos7-jdk8:1.0 linux7-2:5000/dev/centos7-jdk8:1.0
-sh> sudo docker push linux7-2:5000/dev/centos7-jdk8
-sh> sudo docker push linux7-2:5000/dev/centos7-jdk8:1.0 #latest=1.0
+sh> docker tag local/centos7-jdk8:1.0 linux7-2:5000/dev/centos7-jdk8
+sh> docker tag local/centos7-jdk8:1.0 linux7-2:5000/dev/centos7-jdk8:1.0
+sh> docker push linux7-2:5000/dev/centos7-jdk8
+sh> docker push linux7-2:5000/dev/centos7-jdk8:1.0 #latest=1.0
 ```
 
-
 ---
+
 附录一：解决`docker login linux7-2:5000`登录问题
+
 ```bash
 ##################################################
 # Tips: Error response from daemon: Get https... #
