@@ -20,9 +20,7 @@ sh> docker-compose --version
 ```bash
 sh> sudo usermod -aG docker harbor
 sh> sudo tar -xvf harbor-offline-installer-v1.8.6.tgz -C /opt
-sh> sudo chown -R harbor:harbor /opt/harbor
 sh> sudo mkdir -p /data/harbor
-sh> sudo chown -R harbor:harbor /data/harbor
 sh> vim /opt/harbor/harbor.yml
 ///vim
 hostname: linux7-2
@@ -32,16 +30,16 @@ harbor_admin_password: admin
 data_volume: /data/harbor
 ///
 sh> cd /opt/harbor
-sh> ./install.sh
+sh> sudo ./install.sh
 ```
 
 3. 更新配置信息
 
 ```bash
 sh> cd /opt/harbor
-sh> ./prepare #更新YML配置文件，需要重启
-sh> docker-compose down -v #必须在/opt/harbor目录下面执行down/up命令
-sh> docker-compose up -d
+sh> sudo ./prepare #更新YML配置文件，需要重启
+sh> sudo docker-compose down -v #必须在/opt/harbor目录下面执行down/up命令
+sh> sudo docker-compose up -d
 ```
 
 4. 指定Registry仓库配置
