@@ -20,9 +20,10 @@ sh> docker-compose --version
 ```bash
 sh> sudo usermod -aG docker harbor
 sh> sudo tar -xvf harbor-offline-installer-v1.8.6.tgz -C /opt
-sh> sudo mv /opt/harbor /opt/harbor-1.8.6
+sh> sudo chown -R harbor:harbor /opt/harbor
 sh> sudo mkdir -p /data/harbor
-sh> sudo vim /opt/harbor-1.8.6/harbor.yml
+sh> sudo chown -R harbor:harbor /data/harbor
+sh> vim /opt/harbor/harbor.yml
 ///vim
 hostname: linux7-2
 http:
@@ -37,8 +38,8 @@ sh> sudo ./install.sh
 3. 更新配置信息
 
 ```bash
-sh> cd /opt/harbor-1.8.6
-sh> sudo ./prepare #更新YML配置文件，需要重启
+sh> cd /opt/harbor
+sh> ./prepare #更新YML配置文件，需要重启
 sh> docker-compose down -v #必须在/opt/harbor-1.8.6目录下面执行down/up命令
 sh> docker-compose up -d
 ```
