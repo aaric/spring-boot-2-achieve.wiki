@@ -31,8 +31,8 @@ http:
 harbor_admin_password: admin
 data_volume: /data/harbor
 ///
-sh> cd /opt/harbor-1.8.6
-sh> sudo ./install.sh
+sh> cd /opt/harbor
+sh> ./install.sh
 ```
 
 3. 更新配置信息
