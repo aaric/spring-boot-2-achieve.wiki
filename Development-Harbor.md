@@ -40,7 +40,7 @@ sh> ./install.sh
 ```bash
 sh> cd /opt/harbor
 sh> ./prepare #更新YML配置文件，需要重启
-sh> docker-compose down -v #必须在/opt/harbor-1.8.6目录下面执行down/up命令
+sh> docker-compose down -v #必须在/opt/harbor目录下面执行down/up命令
 sh> docker-compose up -d
 ```
 
