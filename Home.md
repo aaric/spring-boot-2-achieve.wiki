@@ -114,7 +114,7 @@ incarcloud:
     - [SonarQube: 代码质量管理工具](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-SonarQube "SonarQube")
     - [Docker: 应用容器引擎](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Docker "Docker")
     - [Harbor: Docker Registry Server](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Harbor "Harbor")
-    - [Kubeadm: Kubernetes安装工具](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Kubeadm-Flannel "Kubeadm")
+    - [Kubeadm: Kubernetes安装工具](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Kubeadm-Calico "Calico")
     - [PostgreSQL: 关系型数据库管理系统](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-DB-Postgres "Postgres")
 
 
