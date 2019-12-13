@@ -3,7 +3,9 @@
 > kubernetes，简称K8s，是用8代替8个字符“ubernete”而成的缩写。Kubernetes的目标是让部署容器化的应用简单并且高效（powerful），Kubernetes提供了应用部署，规划，更新，维护的一种机制。
 
 ## 1. 环境准备
+
 ### 1.1 检查k8s集群主机mac地址uuid唯一
+
 ```bash
 # su - root
 # @see https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
@@ -11,6 +13,7 @@ sh > cat /sys/class/dmi/id/product_uuid
 ```
 
 ### 1.2 关闭selinux和firewalld
+
 ```bash
 # su - root
 sh> sed -i --follow-symlinks "s/^SELINUX=enforcing/SELINUX=disabled/g"  /etc/selinux/config
@@ -19,13 +22,21 @@ sh> systemctl stop firewalld && systemctl disable firewalld
 ```
 
 ### 1.3 禁用swap分区
+
 ```bash
 # su - root
+## 1. 忽略Swap
+sh> tee /etc/sysconfig/kubelet <<-EOF
+KUBELET_EXTRA_ARGS=--fail-swap-on=false
+EOF
+
+## 2. 官方推荐，二选一
 sh> swapoff -a
 sh> sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab
 ```
 
 ### 1.4 设置主机名并配置hosts
+
 ```bash
 # su - root
 # hostname
@@ -38,18 +49,14 @@ sh> cat /etc/hostname  # query
 sh> tee -a /etc/hosts <<-EOF
 
 # k8s(ipv4) cluster
-192.168.56.101 k8s-master
-192.168.56.102 k8s-node01
-192.168.56.103 k8s-node02
-
-# k8s(ipv6) cluster
-2001:250:4000:2000::101 k8s-master
-2001:250:4000:2000::102 k8s-node01
-2001:250:4000:2000::103 k8s-node02
+192.168.56.200 k8s-master
+192.168.56.201 k8s-node01
+192.168.56.202 k8s-node02
 EOF
 ```
 
 ### 1.5 设置时区和时间同步
+
 ```bash
 # su - root
 sh> timedatectl set-timezone Asia/Shanghai
@@ -66,25 +73,26 @@ sh> systemctl enable chronyd && systemctl start chronyd
 sh> chronyc sources -v
 
 # k8s-node01, k8s-node02...
-sh> ntpdate k8s-master
-sh> crontab -e
+sh> vim /etc/chrony.conf
 ///vim
-*/5 * * * * /usr/sbin/ntpdate k8s-master && /sbin/hwclock --systohc
+server k8s-master iburst
 ///
-sh> crontab -l  # query
+sh> systemctl enable chronyd && systemctl start chronyd
+sh> chronyc sources -v
 ```
 
 ### 1.6 将桥接的IPv4流量传递到iptables
-> **科普小知识：iptables的“四表五链”**<br>
-> Filter表：过滤数据包<br>
-> NAT表：用于网络地址转换(IP、端口)<br>
-> Mangle表：修改数据包的服务类型、TTL、并且可以配置路由实现QOS<br>
-> Raw表：决定数据包是否被状态跟踪机制处理<br>
-> INPUT链——进来的数据包应用此规则链中的规则<br>
-> OUTPUT链——外出的数据包应用此规则链中的规则<br>
-> FORWARD链——转发数据包时应用此规则链中的规则<br>
-> PREROUTING链——对数据包作路由选择前应用此链中的规则<br>
-> POSTROUTING链——对数据包作路由选择后应用此链中的规则<br>
+
+> **科普小知识：iptables的“四表五链”**  
+> Filter表：过滤数据包  
+> NAT表：用于网络地址转换(IP、端口)  
+> Mangle表：修改数据包的服务类型、TTL、并且可以配置路由实现QOS  
+> Raw表：决定数据包是否被状态跟踪机制处理  
+> INPUT链——进来的数据包应用此规则链中的规则  
+> OUTPUT链——外出的数据包应用此规则链中的规则  
+> FORWARD链——转发数据包时应用此规则链中的规则  
+> PREROUTING链——对数据包作路由选择前应用此链中的规则  
+> POSTROUTING链——对数据包作路由选择后应用此链中的规则
 
 ```bash
 # su - root
@@ -95,26 +103,16 @@ net.ipv6.conf.default.disable_ipv6 = 0
 net.ipv6.conf.lo.disable_ipv6 = 0
 EOF
 sh> sysctl -p
-sh> vim /etc/sysconfig/network-scripts/ifcfg-enp0s8
-///vim
-IPV6INIT=yes
-IPV6_AUTOCONF=yes
-IPV6_DEFROUTE=yes
-IPV6_FAILURE_FATAL=no
-IPV6_ADDR_GEN_MODE=stable-privacy
-IPV6ADDR=2001:250:4000:2000::101
-IPV6_DEFAULTGW=2001:250:4000:2000::1
-///
-sh> ping6 ipv6.google.com -c 4
 
 # ip6tables
 sh> tee /etc/sysctl.d/k8s.conf <<-EOF
 net.bridge.bridge-nf-call-ip6tables = 1
 net.bridge.bridge-nf-call-iptables = 1
 EOF
+sh> #sysctl --system
 sh> sysctl -p /etc/sysctl.d/k8s.conf
 
-# FQA
+# FQA - CentOS7.6Ignore
 ## sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-ip6tables: No such file or directory
 ## sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-iptables: No such file or directory
 sh> modprobe br_netfilter
@@ -131,9 +129,10 @@ sh> chmod 755 /etc/sysconfig/modules/br_netfilter.modules
 sh> lsmod | grep br_netfilter
 ```
 
-
 ## 2. 部署Docker环境
+
 ### 2.1 使用yum安装Docker社区版本
+
 ```bash
 # su - root
 sh> yum install yum-utils device-mapper-persistent-data lvm2 -y
@@ -144,9 +143,12 @@ sh> systemctl enable docker && systemctl start docker
 ```
 
 ### 2.2 配置阿里云Docker镜像加速地址
+
 ```bash
 # su - root
 # registry of 163 -> http://hub-mirror.c.163.com
+# registry of daocloud -> http://f1361db2.m.daocloud.io
+# registry of aliyun -> https://byw3o6sg.mirror.aliyuncs.com
 sh> mkdir -p /etc/docker && tee /etc/docker/daemon.json <<-EOF
 {
   "registry-mirrors": ["http://hub-mirror.c.163.com"],
@@ -156,9 +158,10 @@ EOF
 sh> systemctl daemon-reload && systemctl restart docker
 ```
 
-
 ## 3. 安装kubeadm，kubelet和kubectl
+
 ### 3.1 配置k8s阿里云yum源
+
 ```bash
 # su - root
 sh> tee /etc/yum.repos.d/kubernetes.repo <<-EOF
@@ -173,34 +176,38 @@ EOF
 ```
 
 ### 3.2 安装k8s软件包
+
 ```bash
 # su - root
 # kubeadm： 引导集群的命令
 # kubelet：集群中运行任务的代理程序
 # kubectl：命令行管理工具
 sh> yum list kubeadm --showduplicates | sort -r
-sh> yum install kubeadm-1.16.2 kubelet-1.16.2 kubectl-1.16.2 -y  # 1.16.2
+sh> yum install kubeadm-1.16.3 kubelet-1.16.3 kubectl-1.16.3 -y  # 1.16.3
 sh> systemctl enable kubelet
 ```
 
-
 ## 4. 部署Master节点
+
 ```bash
 # su - root
 # k8s-master, reinit by 'kubeadm reset'
 ## init
+sh> kubeadm config images list
 sh> kubeadm init \
-  --kubernetes-version=v1.16.2 \
+  --kubernetes-version=v1.16.3 \
   --image-repository=registry.aliyuncs.com/google_containers \
   --service-cidr=10.1.0.0/16 \
   --pod-network-cidr=10.244.0.0/16 \
-  --apiserver-advertise-address=192.168.56.101
+  --apiserver-advertise-address=192.168.56.200 \
+  --ignore-preflight-errors=Swap
 ## execute by console tips
 sh> mkdir -p $HOME/.kube
 sh> sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sh> sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ## status
 sh> kubectl get nodes
+sh> kubectl get pods --all-namespaces
 ## copy to others
 sh> ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa
 sh> ssh-copy-id root@k8s-node01
@@ -214,26 +221,30 @@ sh> sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sh> sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-
 ## 5. 部署Flannel网络（CNI）
+
 ```bash
 # su - root
 # k8s-master
 sh> wget https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
 sh> sed -i 's/quay.io\/coreos/ik8share/g' kube-flannel.yml
+sh> docker pull ik8share/flannel:v0.11.0-amd64  # for all nodes pull
 sh> kubectl apply -f kube-flannel.yml
 sh> kubectl get pods -n kube-system
 ```
 
-
 ## 6. 部署Node节点
+
 ```bash
 # su - root
 # join
 ## k8s-node01, k8s-node02...
 ## kubeadm join <master-ip>:<master-port> --token <token> --discovery-token-ca-cert-hash sha256:<hash>
-sh> kubeadm join 192.168.56.101:6443 --token pdja7r.yqp4cqwttfqa2bya \
-  --discovery-token-ca-cert-hash sha256:d7003a5e181db03dc0f6961a51a020e8d88376b09e998a6713a821e8e028b082
+sh> kubeadm join 192.168.56.200:6443 --token udjuee.6cpdkfvbzrnuq06l \
+  --discovery-token-ca-cert-hash sha256:452eb01ed8914fec7cc508912c09f4247ac902273903119982fde85377261de2 \
+  --ignore-preflight-errors=Swap
+sh> kubectl get nodes
+sh> kubectl get pods --all-namespaces
 
 # status
 ## k8s-master
@@ -249,9 +260,10 @@ sh> rm -f /etc/kubernetes/pki/ca.crt
 sh> netstat -ntpl | grep 10250  # kill -9 ${pid}
 ```
 
-
 ## 7. 部署Web UI（Dashboard）
+
 ### 7.1 创建Dashboard
+
 ```bash
 # su - root
 # k8s-master
@@ -277,6 +289,7 @@ sh> kubectl logs -f kubernetes-dashboard-6b86b44f87-zrk8x -n kubernetes-dashboar
 ```
 
 ### 7.2 创建Dashboard认证令牌（YAML文件，推荐）
+
 ```bash
 # su - root
 # k8s-master
@@ -306,6 +319,7 @@ sh> kubectl describe secret dashboard-admin-token-xql9j -n kube-system
 ```
 
 ### 7.3 创建Dashboard认证令牌（命令参数，了解）
+
 ```bash
 # su - root
 # k8s-master
@@ -314,8 +328,8 @@ sh> kubectl create clusterrolebinding  dashboard-admin --clusterrole=cluster-adm
 sh> kubectl describe secrets -n kube-system $(kubectl -n kube-system get secret | awk '/dashboard-admin/{print $1}')
 ```
 
+## 8. 普通用户使用kubectl命令工具
 
-## 8 普通用户使用kubectl命令工具
 ```bash
 # su - admin
 # admin.conf
@@ -332,25 +346,30 @@ sh> kubectl get pods,svc -n kube-system
 ```
 
 ## 9. 熟悉kubectl实用命令
+
 ### 9.1 k8s cluster info
+
 ```bash
 # su - admin
 sh> kubectl cluster-info
 ```
 
 ### 9.2 k8s component status
+
 ```bash
 # su - admin
 sh> kubectl get componentstatuses
 ```
 
 ### 9.3 k8s node info
+
 ```bash
 # su - admin
 sh> kubectl get nodes
 ```
 
 ### 9.4 kubectl create
+
 ```bash
 # create
 sh> kubectl create deployment nginx --image=nginx:1.14.2
@@ -363,7 +382,9 @@ sh> kubectl delete service nginx
 ```
 
 ### 9.5 yaml
+
 #### 9.5.1 Pod
+
 ```bash
 # su - admin
 sh> tee hello-world-pod.yaml <<-'EOF'
@@ -390,6 +411,7 @@ sh> kubectl replace -f hello-world-pod.yaml --force
 ```
 
 #### 9.5.2 Secret
+
 ```bash
 # su - admin
 # secret
@@ -425,6 +447,7 @@ sh> kubectl get pod busybox -o wide
 ```
 
 #### 9.5.3 Pod Env
+
 ```bash
 # su - admin
 sh> tee hello-env-pod.yaml <<-'EOF'
@@ -452,6 +475,7 @@ sh> kubectl logs -f hello-env
 ```
 
 #### 9.5.4 Pod Volume
+
 ```bash
 # su - admin
 sh> tee hello-volume-pod.yaml <<-EOF
@@ -478,6 +502,7 @@ sh> kubectl get pod hello-volume -o wide
 ```
 
 #### 9.5.5 Query
+
 ```bash
 # su - admin
 sh> kubectl get event
@@ -490,6 +515,7 @@ sh> kubectl exec -it nginx-59d7cd6545-gn8gx /bin/bash
 ```
 
 #### 9.5.6 Replication Controller
+
 ```bash
 # su - admin
 sh> tee nginx-rc.yaml <<-EOF
@@ -520,8 +546,8 @@ sh> kubectl scale rc nginx --replicas=3
 sh> kubectl delete rc nginx
 ```
 
-
 #### 9.5.7 Horizontal Pod Autoscaler
+
 ```bash
 # su - admin
 sh> tee nginx-hpa.yaml <<-EOF
@@ -560,8 +586,8 @@ sh> kubectl apply -f nginx-hpa.yaml
 sh> kubectl get hpa nginx
 ```
 
-
 #### 9.5.8 Rolling Update
+
 ```bash
 # su - admin
 sh> tee nginx-v1-rc.yaml <<-EOF
@@ -622,4 +648,3 @@ sh> kubectl rollout undo deployment/nginx  # rollback
 sh> kubectl rollout history deployment/nginx  # history
 sh> kubectl rollout status deploy/nginx  # validate
 ```
-
