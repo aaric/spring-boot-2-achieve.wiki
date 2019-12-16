@@ -146,9 +146,6 @@ sh> systemctl enable docker && systemctl start docker
 
 ```bash
 # su - root
-# registry of 163 -> http://hub-mirror.c.163.com
-# registry of daocloud -> http://f1361db2.m.daocloud.io
-# registry of aliyun -> https://byw3o6sg.mirror.aliyuncs.com
 sh> mkdir -p /etc/docker && tee /etc/docker/daemon.json <<-EOF
 {
   "registry-mirrors": ["http://hub-mirror.c.163.com"],
