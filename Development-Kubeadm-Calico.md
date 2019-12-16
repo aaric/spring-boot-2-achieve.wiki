@@ -1,7 +1,6 @@
 ![Kubeadm Flannel](https://github.com/aaric/spring-boot-2-achieve/raw/master/docs/images/pipeline-kubernetes.png "Kubernetes")
 
-> kubernetes，简称K8s，是用8代替8个字符“ubernete”而成的缩写。Kubernetes的目标是让部署容器化的应用简单并且高效（powerful），Kubernetes提供了应用部署，规划，更新，维护的一种机制。  
-> CNI使用Flannel方式请点击[这里](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Kubeadm-Flannel "Flannel ")。
+> kubernetes，简称K8s，是用8代替8个字符“ubernete”而成的缩写。Kubernetes的目标是让部署容器化的应用简单并且高效（powerful），Kubernetes提供了应用部署，规划，更新，维护的一种机制。（[使用Flannel网络搭建方式](https://github.com/aaric/spring-boot-2-achieve/wiki/Development-Kubeadm-Flannel "Flannel ")）
 
 ## 1. 环境准备
 
