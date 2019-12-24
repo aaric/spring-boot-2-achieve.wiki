@@ -265,7 +265,6 @@ sh> netstat -ntpl | grep 10250  # kill -9 ${pid}
 # su - root
 # k8s-master
 sh> wget -O kubernetes-dashboard.yaml https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.0-beta5/aio/deploy/recommended.yaml
-sh> sed -i 's/k8s.gcr.io/ik8share/g' kubernetes-dashboard.yaml
 sh> vim kubernetes-dashboard.yaml
 ///vim
 ## 'kind: Service'
