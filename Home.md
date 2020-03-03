@@ -15,7 +15,7 @@
 
 # Incarcloud settings
 incarcloud:
-  document: # API文档配置
+  swagger2: # API文档配置
     author: # 著作者信息
       name: 英卡科技
       website-url: www.incarcloud.com
